@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-11-29
+
+Pin agent-cli-kit v0.9.1 so standalone checkouts can read the shared CLI contract from the Go module cache.
+
+### Skill
+
+- Advance the companion Skill to `0.4.6`: align issue description and comment AI
+  attribution with the family contract under Jira's cross-flavor plain-text body
+  format. Wholly agent-written issue descriptions open with one naturally
+  localized plain-text attribution line (plus a blank line) carrying `[AI]`, the
+  active host coding agent's official homepage URL when known, and `jira-cli`'s
+  URL; comments (`comment add`/`update`, `issue transition --comment`) use the
+  inline `[AI] https://angelmsger.github.io/jira-cli/ ` prefix on the opening
+  line.
+
 ## [0.11.0] - 2026-11-10
 
 ### Added
@@ -449,7 +464,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The e2e mockserver fakes the Data Center dialect only; the Cloud
   `/search/jql` path is covered by unit tests.
 
-[Unreleased]: https://github.com/AngelMsger/jira-cli/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/AngelMsger/jira-cli/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/AngelMsger/jira-cli/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/AngelMsger/jira-cli/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/AngelMsger/jira-cli/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/AngelMsger/jira-cli/compare/v0.9.0...v0.9.1
