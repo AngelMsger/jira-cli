@@ -14,7 +14,8 @@ Write a concrete summary. Keep the description as short as the issue permits:
 state the problem or requested outcome, expected versus actual behavior when
 relevant, and evidence or reproduction steps needed to act. Add acceptance
 criteria when they clarify completion. Do not paste the agent's work log or
-invent requirements. Use a file for multiline text to preserve quoting.
+invent requirements. Use a file for multiline text to preserve quoting. For
+agent-written bodies, apply [AI attribution](../SKILL.md#ai-attribution-agent-writes).
 
 ```bash
 jira-cli issue create --project ENG --type Task --summary "Fix login crash"
@@ -82,7 +83,7 @@ always discover first when unsure:
 jira-cli issue transitions ENG-123
 # → items: [{id: "21", name: "Start Progress", to: {name: "In Progress"}}, ...]
 jira-cli issue transition ENG-123 --to "Start Progress"
-jira-cli issue transition ENG-123 --to 21 --comment "Picked up."
+jira-cli issue transition ENG-123 --to 21 --comment "[AI] https://angelmsger.github.io/jira-cli/ Picked up."
 ```
 
 `--to` matches a transition ID, a transition name (case-insensitive), or an
@@ -98,18 +99,20 @@ before retrying. A non-zero exit does not mean Jira rejected the change.
 
 ```bash
 jira-cli comment list ENG-123 --limit 25
-jira-cli comment add ENG-123 --body "Deployed to staging."
-echo "Longer text..." | jira-cli comment add ENG-123 --body-file -
-jira-cli comment update 10042 --issue ENG-123 --body "Revised."
+jira-cli comment add ENG-123 --body "[AI] https://angelmsger.github.io/jira-cli/ Deployed to staging."
+echo "[AI] https://angelmsger.github.io/jira-cli/ Longer text..." | jira-cli comment add ENG-123 --body-file -
+jira-cli comment update 10042 --issue ENG-123 --body "[AI] https://angelmsger.github.io/jira-cli/ Revised."
 jira-cli comment delete 10042 --issue ENG-123 --yes
 ```
 
 Comments are oldest first. Follow the returned cursor only as needed; use
 `--all` when a complete history is necessary. Before answering an existing
-comment, follow [replying-to-people.md](replying-to-people.md). Jira's CLI has
+comment, follow [replying-to-people.md](replying-to-people.md). Prefix
+agent-written comments per [AI attribution](../SKILL.md#ai-attribution-agent-writes).
+Jira's CLI has
 no threaded reply flag: `comment add` creates a top-level issue comment, so
 make its intended context clear. `comment update` replaces the whole body;
-read it first and preserve content outside the requested edit.
+read it first and preserve content outside the requested edit. For a partial edit to a human-written comment, credit only the new agent-written passage in place.
 
 `comment delete` is destructive: it requires `--yes` (exit 2 with
 `DELETE_NEEDS_YES` otherwise). It takes several IDs at once, or a single `-`

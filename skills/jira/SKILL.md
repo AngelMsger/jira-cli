@@ -1,6 +1,6 @@
 ---
 name: jira
-version: 0.4.5
+version: 0.4.6
 description: "Drive Jira issue-tracking workflows from the command line. Read issues, search with JQL or filter flags, create/edit/assign issues, move them through workflow transitions, read/post/edit/delete comments, log and correct worklogs (time tracking), and discover valid field values (components, versions, issue types, statuses, priorities, labels, custom selects). Every mutating command accepts --dry-run, and a read-only posture (defaults.read_only / JIRA_CLI_READ_ONLY=1, overridable via --allow-writes) blocks writes before they leave the CLI. Use when the user gives a Jira issue key (like PROJ-123) or URL, or mentions a Jira ticket/issue; asks to find or summarise issues; run JQL; create/edit/assign an issue; transition an issue (start progress, close, reopen); read or post a comment; log work or time spent, or ask what they logged this week; browse projects; asks which values a field allows; check which Jira user they are; or wants a dry-run / read-only session. Works with Jira Cloud and Data Center / Server."
 metadata:
   requires:
@@ -151,7 +151,7 @@ limits; omit raw JSON and routine command transcripts unless requested.
 
 ## Agent-facing conventions
 
-- **Skill handshake — set `JIRA_CLI_SKILL=0.4.5`.** Once you have loaded
+- **Skill handshake — set `JIRA_CLI_SKILL=0.4.6`.** Once you have loaded
   this Skill, export that exact value in the environment used to run the CLI.
   The CLI compares it with the embedded Skill version and emits a structured
   stderr notice when the Skill is missing, old, or uses the legacy unversioned
@@ -171,17 +171,29 @@ limits; omit raw JSON and routine command transcripts unless requested.
 
 ## AI attribution (agent writes)
 
-When you, as an AI agent, write to Jira on the user's behalf, mark the content
-as AI-authored with a link back to the tool. This applies **only** to
-agent-written descriptions and comments, including `comment update` and
-`issue transition --comment` — never to text a human supplied or rewrote.
-For a wholly agent-written body, include exactly one plain-text attribution
-line: `[AI] https://angelmsger.github.io/jira-cli/`. For a targeted addition to
-human-written text, mark only the new agent-written section and preserve the
-rest. Do not rewrite an existing description just to add attribution. Any
-attribution sentence uses the content's language; keep the ASCII `[AI]` marker.
-User approval of an agent draft does not make it human-authored; user-written
-text is posted verbatim without adding a marker.
+Mark agent-written descriptions and comments — including `comment update` and
+`issue transition --comment` — with plain-ASCII `[AI]` (never an emoji). Jira
+bodies are plain text across Cloud and Data Center, so use bare URLs instead of
+Markdown or wiki link syntax:
+
+- **Issue descriptions** (`issue create`, wholly agent-written `issue edit`) —
+  start with one natural attribution sentence in the description's language (not
+  fixed copy) followed by a blank line, including the active host coding agent's
+  official homepage URL when known (omit it when unknown) and `jira-cli` with
+  `https://angelmsger.github.io/jira-cli/`, for example:
+  `[AI] (https://openai.com/codex/) This issue was created with AI assistance via jira-cli (https://angelmsger.github.io/jira-cli/).`
+  For a targeted addition to a human-written description, mark only the new
+  agent-written section and preserve the rest; do not rewrite an existing
+  description just to add attribution.
+- **Comments** (`comment add`/`update`, `issue transition --comment`) — prefix
+  inline on the opening line (not on a separate line) with
+  `[AI] https://angelmsger.github.io/jira-cli/ ` followed directly by the
+  comment text. On a partial edit to a human-written comment, put the marker beside only the new agent-written text.
+
+On edits, replace existing attribution once instead of stacking it. Post
+human-written or human-rewritten text verbatim **without** a marker; user
+approval of an agent draft does not make it human-authored. The CLI does not
+add attribution automatically.
 
 ## Configuration & credentials (agents)
 
