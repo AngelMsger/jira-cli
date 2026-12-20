@@ -2,13 +2,13 @@ package app
 
 import (
 	"errors"
+	"github.com/angelmsger/agent-cli-kit/credstore"
 	"os"
 	"runtime"
 	"testing"
 
 	"github.com/angelmsger/jira-cli/internal/auth"
 	"github.com/angelmsger/jira-cli/internal/config"
-	"github.com/zalando/go-keyring"
 )
 
 // A stored secret is keyed by the server's host and the authentication scheme,
@@ -38,7 +38,7 @@ func saveToken(t *testing.T, s *appState, baseURL, secret string) {
 // wizard often carries one. Re-running the wizard across that difference must
 // not delete the credential it has just saved.
 func TestConfigInitKeepsTheCredentialWhenOnlyTheURLSpellingChanges(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	s, _, _ := loginStateForTest(t)
 	existing := config.File{CurrentContext: "default", Contexts: []config.NamedContext{tokenContext("default", "https://jira.example.test")}}
 	edited := tokenContext("default", "https://jira.example.test/")
@@ -58,7 +58,7 @@ func TestConfigInitKeepsTheCredentialWhenOnlyTheURLSpellingChanges(t *testing.T)
 // more, and leaves one that a second context on the old server resolves.
 func TestConfigInitForgetsOnlyCredentialsNoContextUses(t *testing.T) {
 	for _, shared := range []bool{false, true} {
-		keyring.MockInit()
+		credstore.MockInit()
 		s, _, _ := loginStateForTest(t)
 		old := tokenContext("default", "https://old.example.test/jira")
 		saveToken(t, s, old.BaseURL, "old-token")
@@ -91,7 +91,7 @@ func TestConfigInitForgetsOnlyCredentialsNoContextUses(t *testing.T) {
 // another context on that server still authenticates with it.
 func TestConfigInitSchemeChangeForgetsOnlyTheUnusedSecret(t *testing.T) {
 	for _, shared := range []bool{false, true} {
-		keyring.MockInit()
+		credstore.MockInit()
 		s, _, _ := loginStateForTest(t)
 		old := tokenContext("default", "https://jira.example.test")
 		saveToken(t, s, old.BaseURL, "old-token")
@@ -122,7 +122,7 @@ func TestConfigInitSchemeChangeForgetsOnlyTheUnusedSecret(t *testing.T) {
 }
 
 func TestDeleteContextKeepsACredentialAnotherContextUses(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	s, _, _ := loginStateForTest(t)
 	file := config.File{CurrentContext: "default", Contexts: []config.NamedContext{
 		tokenContext("default", "https://jira.example.test/"),
@@ -160,7 +160,7 @@ func TestDeleteContextKeepsACredentialAnotherContextUses(t *testing.T) {
 // A context on the same host that authenticates with another scheme keeps its
 // own secret, and does not keep the deleted context's secret alive.
 func TestDeleteContextScopesTheSharedCredentialByScheme(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	s, _, _ := loginStateForTest(t)
 	basic := config.NamedContext{Name: "basic", BaseURL: "https://jira.example.test", Flavor: config.FlavorDataCenter,
 		Auth: config.AuthConfig{Scheme: config.SchemeBasic, Username: "alice"}}
@@ -189,7 +189,7 @@ func TestDeleteContextKeepsTheCredentialWhenTheConfigWriteFails(t *testing.T) {
 	if runtime.GOOS == "windows" || os.Geteuid() == 0 {
 		t.Skip("a read-only directory does not block file creation for this user")
 	}
-	keyring.MockInit()
+	credstore.MockInit()
 	s, _, _ := loginStateForTest(t)
 	target := tokenContext("target", "https://target.example.test")
 	file := config.File{CurrentContext: "default", Contexts: []config.NamedContext{tokenContext("default", "https://jira.example.test"), target}}

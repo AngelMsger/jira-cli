@@ -18,7 +18,6 @@ import (
 	"github.com/angelmsger/jira-cli/pkg/constants"
 	cerrors "github.com/angelmsger/jira-cli/pkg/errors"
 	"github.com/spf13/cobra"
-	"github.com/zalando/go-keyring"
 )
 
 // The decision itself is agent-cli-kit/reuse's and tested there. These tests
@@ -575,7 +574,7 @@ func TestAuthReuseUsesPersistedDefaultsWithoutEnvironmentIdentity(t *testing.T) 
 }
 
 func TestAuthReusePreservesWorkingTokenWithoutUsername(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	alt := reuseUpperPort + "/"
 	s, _, services := reuseFixture(t, patContext("personal", alt, "existing-user"), patContext("team", reuseBase, ""))
 	store := auth.NewStore(s.cfgDir)
@@ -632,7 +631,7 @@ func TestAuthReuseMatchesPreviouslyDetectedFlavor(t *testing.T) {
 func TestAuthReuseCommandVerifiesNativeStoredCredential(t *testing.T) {
 	for _, flavor := range []string{"cloud", "datacenter"} {
 		t.Run(flavor, func(t *testing.T) {
-			keyring.MockInit()
+			credstore.MockInit()
 			requests := 0
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				requests++
@@ -686,7 +685,7 @@ func TestAuthReuseCommandVerifiesNativeStoredCredential(t *testing.T) {
 }
 
 func TestAuthReusePreservesLegacyStoreKeyUnderEquivalentOverride(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	legacy := reuseUpperPort + "/"
 	personal := basicContext("personal", "existing-user")
 	personal.BaseURL = legacy
@@ -762,7 +761,7 @@ func TestRejectedCredentialRecoveryLeadsWithReuse(t *testing.T) {
 // doctor offers reuse when the context's credential is missing, after the host
 // retry and before the step that configures credentials.
 func TestDoctorOffersReuseForAMissingCredential(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	step := "jira-cli --use-context 'team' auth reuse"
 	s, _, _ := reuseFixture(t, basicContext("personal", "existing-user"), patContext("team", reuseBase, ""))
 	s.store = auth.NewStore(s.cfgDir)
