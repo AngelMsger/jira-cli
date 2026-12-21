@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.3] - 2026-12-21
+
+### Fixed
+
+- Upgrade `agent-cli-kit` to `v0.10.1`. A headless session sharing a config
+  directory now reports incomplete replacement or logout for credentials
+  recorded in an unavailable keychain. Fresh headless accounts still use
+  the file fallback without launching D-Bus. Unix file replacement restores
+  mode `0600`. Secret Service providers can expose `login` without `ReadAlias`,
+  and malformed collection lists cause a storage error.
+
 ## [0.11.2] - 2026-12-20
 
 ### Fixed
@@ -470,7 +481,8 @@ Pin agent-cli-kit v0.9.1 so standalone checkouts can read the shared CLI contrac
 - The e2e mockserver fakes the Data Center dialect only; the Cloud
   `/search/jql` path is covered by unit tests.
 
-[Unreleased]: https://github.com/AngelMsger/jira-cli/compare/v0.11.2...HEAD
+[Unreleased]: https://github.com/AngelMsger/jira-cli/compare/v0.11.3...HEAD
+[0.11.3]: https://github.com/AngelMsger/jira-cli/compare/v0.11.2...v0.11.3
 [0.11.2]: https://github.com/AngelMsger/jira-cli/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/AngelMsger/jira-cli/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/AngelMsger/jira-cli/compare/v0.10.0...v0.11.0
